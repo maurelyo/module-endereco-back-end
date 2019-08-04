@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Modules\Example\Providers;
+namespace App\Modules\Endereco\Providers;
 
 
 use Illuminate\Support\Facades\Route;
@@ -9,7 +9,7 @@ use Illuminate\Support\ServiceProvider;
 
 /**
  * Class ModuleServiceProvider
- * @package App\Modules\Example\Providers
+ * @package App\Modules\Endereco\Providers
  */
 class ModuleServiceProvider extends ServiceProvider
 {

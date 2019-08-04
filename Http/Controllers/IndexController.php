@@ -1,14 +1,14 @@
 <?php
 
 
-namespace App\Modules\Example\Http\Controllers;
+namespace App\Modules\Endereco\Http\Controllers;
 
 
 use App\Core\Http\Controllers\Controller;
 
 /**
  * Class IndexController
- * @package App\Modules\Example\Http\Controllers
+ * @package App\Modules\Endereco\Http\Controllers
  */
 class IndexController extends Controller
 {
