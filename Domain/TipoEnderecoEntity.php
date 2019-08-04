@@ -2,7 +2,6 @@
 
 namespace App\Modules\Endereco\Domain;
 
-use App\Core\Traits\Uuids;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
@@ -13,7 +12,7 @@ use Laravel\Passport\HasApiTokens;
  */
 class TipoEnderecoEntity extends Authenticatable
 {
-    use Uuids, HasApiTokens, Notifiable;
+    use HasApiTokens, Notifiable;
 
     /**
      * @var string
