@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Modules\Endereco\Http\Services;
+
+use App\Modules\Endereco\Domain\EnderecoEntity;
+use App\Modules\Endereco\Domain\EnderecoRepository;
+use App\Modules\Endereco\Validate\EnderecoValidate;
+
+/**
+ * Class EnderecoService
+ * @package App\Modules\Endereco\Http\Services
+ */
+class EnderecoService
+{
+    /**
+     * @var EnderecoRepository
+     */
+    private $enderecoRepository;
+    /**
+     * @var EnderecoValidate
+     */
+    private $enderecoValidate;
+
+    /**
+     * EnderecoService constructor.
+     * @param EnderecoRepository $enderecoRepository
+     * @param EnderecoValidate $enderecoValidate
+     */
+    public function __construct(
+        EnderecoRepository $enderecoRepository,
+        EnderecoValidate $enderecoValidate
+    ) {
+        $this->enderecoRepository = $enderecoRepository;
+        $this->enderecoValidate = $enderecoValidate;
+    }
+
+    /**
+     * @return mixed
+     */
+    public function listar()
+    {
+        return $this->enderecoRepository->listar();
+    }
+
+    /**
+     * @param array $arrParams
+     * @return EnderecoEntity
+     */
+    public function cadastrar(array $arrParams = array())
+    {
+//        $this->enderecoValidate->validar($params);
+        $objEndereco = new EnderecoEntity();
+        $this->popular($objEndereco, $arrParams);
+        $objEndereco->save();
+        return $objEndereco;
+    }
+
+    /**
+     * @param EnderecoEntity $objEndereco
+     * @param array $arrParams
+     */
+    private function popular(EnderecoEntity $objEndereco, array $arrParams)
+    {
+        $objEndereco->id_tipo_endereco      = (int) $arrParams['id_tipo_endereco'];
+        $objEndereco->id_unidade_federativa = (int) $arrParams['id_unidade_federativa'];
+        $objEndereco->co_cep                = $arrParams['co_cep'];
+        $objEndereco->ds_logradouro         = $arrParams['ds_logradouro'];
+        $objEndereco->co_numero             = $arrParams['co_numero'];
+        $objEndereco->no_cidade             = $arrParams['no_cidade'];
+        $objEndereco->no_bairro             = $arrParams['no_bairro'];
+        $objEndereco->ds_referencia         = $arrParams['ds_referencia'];
+    }
+}
