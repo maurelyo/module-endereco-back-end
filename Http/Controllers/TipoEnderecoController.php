@@ -3,8 +3,12 @@
 namespace App\Modules\Endereco\Http\Controllers;
 
 use App\Core\Http\Controllers\Controller;
+use App\Modules\Endereco\Http\Resources\TipoEnderecoResourceCollection;
 use App\Modules\Endereco\Http\Services\TipoEnderecoService;
 use Exception;
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class TipoEnderecoController extends Controller
 {
@@ -24,13 +28,13 @@ class TipoEnderecoController extends Controller
 
     /**
      * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
+     * @return TipoEnderecoResourceCollection|ResponseFactory|Response
      */
-    public function index()
+    public function index(Request $request)
     {
+        parent::hasPermission($request);
         try {
-            return $this->tipoEnderecoService->listar();
+            return new TipoEnderecoResourceCollection($this->tipoEnderecoService->listar());
         } catch (Exception $exception) {
             return response($exception->getMessage(), $exception->getCode());
         }

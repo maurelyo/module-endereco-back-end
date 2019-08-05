@@ -3,6 +3,7 @@
 namespace App\Modules\Endereco\Http\Controllers;
 
 use App\Core\Http\Controllers\Controller;
+use App\Modules\Endereco\Http\Resources\UnidadeFederativaCollection;
 use App\Modules\Endereco\Http\Services\UnidadeFederativaService;
 use Exception;
 
@@ -24,13 +25,12 @@ class UnidadeFederativaController extends Controller
 
     /**
      * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
+     * @return UnidadeFederativaCollection|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
      */
     public function index()
     {
         try {
-            return $this->unidadeFederativaService->listar();
+            return new UnidadeFederativaCollection($this->unidadeFederativaService->listar());
         } catch (Exception $exception) {
             return response($exception->getMessage(), $exception->getCode());
         }
