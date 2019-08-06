@@ -28,6 +28,9 @@ class CreateEnderecoTable extends Migration
             $table->string('no_bairro', 80);
             $table->string('ds_referencia', 100)->nullable();
             $table->timestamp('dt_exclusao')->nullable();
+            $table->timestamp('dt_alteracao')->useCurrent();
+            $table->integer('id_usuario')->useCurrent();
+            $table->foreign('id_usuario')->references('id')->on('users');
         });
     }
 

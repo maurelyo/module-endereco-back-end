@@ -3,17 +3,15 @@
 namespace App\Modules\Endereco\Domain;
 
 use App\Core\Traits\Uuids;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Passport\HasApiTokens;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class EnderecoEntity
  * @package App\Modules\Endereco\Domain
  */
-class EnderecoEntity extends Authenticatable
+class EnderecoEntity extends Model
 {
-    use Uuids, HasApiTokens, Notifiable;
+    use Uuids;
 
     /**
      * @var string
@@ -36,6 +34,13 @@ class EnderecoEntity extends Authenticatable
     protected $keyType = 'string';
 
     /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array
@@ -50,5 +55,7 @@ class EnderecoEntity extends Authenticatable
         'no_bairro',
         'ds_referencia',
         'dt_exclusao',
+        'dt_alteracao',
+        'id_usuario',
     ];
 }

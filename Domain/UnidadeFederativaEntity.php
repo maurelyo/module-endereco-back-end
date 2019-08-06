@@ -2,18 +2,14 @@
 
 namespace App\Modules\Endereco\Domain;
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Passport\HasApiTokens;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class UnidadeFederativaEntity
  * @package App\Modules\Endereco\Domain
  */
-class UnidadeFederativaEntity extends Authenticatable
+class UnidadeFederativaEntity extends Model
 {
-    use HasApiTokens, Notifiable;
-
     /**
      * @var string
      */
@@ -23,6 +19,13 @@ class UnidadeFederativaEntity extends Authenticatable
      * @var string
      */
     protected $primaryKey = 'id_unidade_federativa';
+
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = false;
 
     /**
      * The attributes that are mass assignable.

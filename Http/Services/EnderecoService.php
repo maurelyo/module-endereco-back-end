@@ -5,6 +5,9 @@ namespace App\Modules\Endereco\Http\Services;
 use App\Modules\Endereco\Domain\EnderecoEntity;
 use App\Modules\Endereco\Domain\EnderecoRepository;
 use App\Modules\Endereco\Validate\EnderecoValidate;
+use DateTime;
+use Exception;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class EnderecoService
@@ -45,6 +48,7 @@ class EnderecoService
     /**
      * @param array $arrParams
      * @return EnderecoEntity
+     * @throws Exception
      */
     public function cadastrar(array $arrParams = array())
     {
@@ -58,16 +62,19 @@ class EnderecoService
     /**
      * @param EnderecoEntity $objEndereco
      * @param array $arrParams
+     * @throws Exception
      */
     private function popular(EnderecoEntity $objEndereco, array $arrParams)
     {
         $objEndereco->id_tipo_endereco      = (int) $arrParams['id_tipo_endereco'];
         $objEndereco->id_unidade_federativa = (int) $arrParams['id_unidade_federativa'];
-        $objEndereco->co_cep                = $arrParams['co_cep'];
+        $objEndereco->co_cep                = $arrParams['co_cep'] ?? null;;
         $objEndereco->ds_logradouro         = $arrParams['ds_logradouro'];
         $objEndereco->co_numero             = $arrParams['co_numero'];
         $objEndereco->no_cidade             = $arrParams['no_cidade'];
         $objEndereco->no_bairro             = $arrParams['no_bairro'];
-        $objEndereco->ds_referencia         = $arrParams['ds_referencia'];
+        $objEndereco->ds_referencia         = $arrParams['ds_referencia'] ?? null;
+        $objEndereco->dt_alteracao          = new DateTime;
+        $objEndereco->id_usuario            = Auth::user()->getAuthIdentifier();
     }
 }

@@ -17,16 +17,6 @@ class EnderecoRepository
      */
     public function listar()
     {
-        return DB::table('tb_endereco')->select([
-            'id_endereco',
-            'id_tipo_endereco',
-            'id_unidade_federativa',
-            'co_cep',
-            'ds_logradouro',
-            'co_numero',
-            'no_cidade',
-            'no_bairro',
-            'ds_referencia',
-        ])->whereNull(['dt_exclusao']);
+        return DB::table('tb_endereco')->select(['*'])->whereNull(['dt_exclusao']);
     }
 }
