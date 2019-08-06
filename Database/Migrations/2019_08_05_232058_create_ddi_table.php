@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateTipoEnderecoTable extends Migration
+class CreateDdiTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,10 @@ class CreateTipoEnderecoTable extends Migration
      */
     public function up()
     {
-        Schema::create('tb_tipo_endereco', function (Blueprint $table) {
-            $table->smallIncrements('id_tipo_endereco');
-            $table->string('no_tipo_endereco', 50)->unique();
+        Schema::create('tb_ddi', function (Blueprint $table) {
+            $table->integerIncrements('id_ddi');
+            $table->char('co_ddi', 3);
+            $table->string('no_pais', 50)->unique();
         });
     }
 
@@ -26,6 +27,6 @@ class CreateTipoEnderecoTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('tb_tipo_endereco');
+        Schema::dropIfExists('tb_ddi');
     }
 }

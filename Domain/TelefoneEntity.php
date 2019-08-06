@@ -1,27 +1,27 @@
 <?php
 
-namespace App\Modules\Endereco\Domain;
+namespace App\Modules\Contato\Domain;
 
 use App\Core\Traits\Uuids;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class EnderecoEntity
- * @package App\Modules\Endereco\Domain
+ * Class TelefoneEntity
+ * @package App\Modules\Contato\Domain
  */
-class EnderecoEntity extends Model
+class TelefoneEntity extends Model
 {
     use Uuids;
 
     /**
      * @var string
      */
-    protected $table = 'tb_endereco';
+    protected $table = 'tb_telefone';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_endereco';
+    protected $primaryKey = 'id_telefone';
 
     /**
      * @var bool
@@ -46,14 +46,9 @@ class EnderecoEntity extends Model
      * @var array
      */
     protected $fillable = [
-        'id_tipo_endereco',
-        'id_unidade_federativa',
-        'co_cep',
-        'ds_logradouro',
-        'co_numero',
-        'no_cidade',
-        'no_bairro',
-        'ds_referencia',
+        'id_tipo_telefone',
+        'id_ddi',
+        'nu_telefone',
         'dt_exclusao',
         'dt_alteracao',
         'id_usuario',

@@ -1,24 +1,24 @@
 <?php
 
-namespace App\Modules\Endereco\Domain;
+namespace App\Modules\Contato\Domain;
 
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class TipoEnderecoEntity
- * @package App\Modules\Endereco\Domain
+ * Class TipoEmailEntity
+ * @package App\Modules\Contato\Domain
  */
-class TipoEnderecoEntity extends Model
+class TipoEmailEntity extends Model
 {
     /**
      * @var string
      */
-    protected $table = 'tb_tipo_endereco';
+    protected $table = 'tb_tipo_email';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_tipo_endereco';
+    protected $primaryKey = 'id_tipo_email';
 
     /**
      * Indicates if the model should be timestamped.
@@ -33,7 +33,7 @@ class TipoEnderecoEntity extends Model
      * @var array
      */
     protected $fillable = [
-        'id_tipo_endereco',
-        'no_tipo_endereco',
+        'id_tipo_email',
+        'no_tipo_email',
     ];
 }

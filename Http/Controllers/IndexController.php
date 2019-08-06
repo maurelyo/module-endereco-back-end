@@ -1,38 +1,38 @@
 <?php
 
-namespace App\Modules\Endereco\Http\Controllers;
+namespace App\Modules\Contato\Http\Controllers;
 
 use App\Core\Http\Controllers\Controller;
-use App\Modules\Endereco\Http\Resources\EnderecoResource;
-use App\Modules\Endereco\Http\Resources\EnderecoResourceCollection;
-use App\Modules\Endereco\Http\Services\EnderecoService;
+use App\Modules\Contato\Http\Resources\ContatoResource;
+use App\Modules\Contato\Http\Resources\ContatoResourceCollection;
+use App\Modules\Contato\Http\Services\ContatoService;
 use Exception;
 use Illuminate\Http\Request;
 
 class IndexController extends Controller
 {
     /**
-     * @var EnderecoService
+     * @var ContatoService
      */
-    private $enderecoService;
+    private $contatoService;
 
     /**
-     * EnderecoController constructor.
-     * @param EnderecoService $enderecoService
+     * ContatoController constructor.
+     * @param ContatoService $contatoService
      */
-    public function __construct(EnderecoService $enderecoService)
+    public function __construct(ContatoService $contatoService)
     {
-        $this->enderecoService = $enderecoService;
+        $this->contatoService = $contatoService;
     }
 
     /**
-     * Lista Enderecos
-     * @return EnderecoResourceCollection|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
+     * Lista Contatos
+     * @return ContatoResourceCollection|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
      */
     public function index()
     {
         try {
-            return new EnderecoResourceCollection($this->enderecoService->listar()->paginate());
+            return new ContatoResourceCollection($this->contatoService->listar()->paginate());
         } catch (Exception $exception) {
             return response($exception->getMessage(), $exception->getCode());
         }
@@ -40,12 +40,12 @@ class IndexController extends Controller
 
     /**
      * @param Request $request
-     * @return EnderecoResource|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
+     * @return ContatoResource|\Illuminate\Contracts\Routing\ResponseFactory|\Illuminate\Http\Response
      */
     public function store(Request $request)
     {
         try {
-            return new EnderecoResource($this->enderecoService->cadastrar($request->all()));
+            return new ContatoResource($this->contatoService->cadastrar($request->all()));
         } catch (Exception $exception) {
             return response($exception->getMessage(), $exception->getCode());
         }

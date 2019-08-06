@@ -1,24 +1,24 @@
 <?php
 
-namespace App\Modules\Endereco\Domain;
+namespace App\Modules\Contato\Domain;
 
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class UnidadeFederativaEntity
- * @package App\Modules\Endereco\Domain
+ * Class TipoTelefoneEntity
+ * @package App\Modules\Contato\Domain
  */
-class UnidadeFederativaEntity extends Model
+class TipoTelefoneEntity extends Model
 {
     /**
      * @var string
      */
-    protected $table = 'tb_unidade_federativa';
+    protected $table = 'tb_tipo_telefone';
 
     /**
      * @var string
      */
-    protected $primaryKey = 'id_unidade_federativa';
+    protected $primaryKey = 'id_tipo_telefone';
 
     /**
      * Indicates if the model should be timestamped.
@@ -33,8 +33,7 @@ class UnidadeFederativaEntity extends Model
      * @var array
      */
     protected $fillable = [
-        'id_unidade_federativa',
-        'no_unidade_federativa',
-        'sg_unidade_federativa',
+        'id_tipo_telefone',
+        'no_tipo_telefone',
     ];
 }
