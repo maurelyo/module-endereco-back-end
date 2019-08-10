@@ -5,7 +5,6 @@ namespace App\Modules\Contato\Http\Controllers;
 use App\Core\Http\Controllers\Controller;
 use App\Modules\Contato\Http\Resources\TipoTelefoneResourceCollection;
 use App\Modules\Contato\Http\Services\TipoTelefoneService;
-use Exception;
 use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Http\Response;
 
@@ -31,10 +30,6 @@ class TipoTelefoneController extends Controller
      */
     public function index()
     {
-        try {
-            return new TipoTelefoneResourceCollection($this->tipoTelefoneService->listar());
-        } catch (Exception $exception) {
-            return response($exception->getMessage(), $exception->getCode());
-        }
+        return new TipoTelefoneResourceCollection($this->tipoTelefoneService->listar());
     }
 }

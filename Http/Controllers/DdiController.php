@@ -5,7 +5,6 @@ namespace App\Modules\Contato\Http\Controllers;
 use App\Core\Http\Controllers\Controller;
 use App\Modules\Contato\Http\Resources\DdiResourceCollection;
 use App\Modules\Contato\Http\Services\DdiService;
-use Exception;
 use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Http\Response;
 
@@ -31,10 +30,6 @@ class DdiController extends Controller
      */
     public function index()
     {
-        try {
-            return new DdiResourceCollection($this->ddiService->listar());
-        } catch (Exception $exception) {
-            return response($exception->getMessage(), $exception->getCode());
-        }
+        return new DdiResourceCollection($this->ddiService->listar());
     }
 }

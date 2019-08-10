@@ -14,13 +14,20 @@ class ModulePermissionSeeder extends Seeder
     public function run()
     {
         $array = [
-            '\App\Modules\Contato\Http\Controllers\IndexController@index',
-            '\App\Modules\Contato\Http\Controllers\IndexController@store',
-            '\App\Modules\Contato\Http\Controllers\IndexController@show',
-            '\App\Modules\Contato\Http\Controllers\IndexController@update',
-            '\App\Modules\Contato\Http\Controllers\IndexController@destroy',
-            '\App\Modules\Contato\Http\Controllers\TipoContatoController@index',
-            '\App\Modules\Contato\Http\Controllers\UnidadeFederativaController@index',
+            '\App\Modules\Contato\Http\Controllers\TelefoneController@index',
+            '\App\Modules\Contato\Http\Controllers\TelefoneController@store',
+            '\App\Modules\Contato\Http\Controllers\TelefoneController@show',
+            '\App\Modules\Contato\Http\Controllers\TelefoneController@update',
+            '\App\Modules\Contato\Http\Controllers\TelefoneController@destroy',
+
+            '\App\Modules\Contato\Http\Controllers\EmailController@index',
+            '\App\Modules\Contato\Http\Controllers\EmailController@store',
+            '\App\Modules\Contato\Http\Controllers\EmailController@show',
+            '\App\Modules\Contato\Http\Controllers\EmailController@update',
+            '\App\Modules\Contato\Http\Controllers\EmailController@destroy',
+
+            '\App\Modules\Contato\Http\Controllers\TipoEmailController@index',
+            '\App\Modules\Contato\Http\Controllers\TipoTelefoneController@index',
         ];
         foreach ($array as $strName) {
             DB::table('permissions')->insert([
