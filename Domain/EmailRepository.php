@@ -4,14 +4,23 @@
 namespace App\Modules\Contato\Domain;
 
 
+use App\Core\Domain\AbstractRepository;
 use Illuminate\Support\Facades\DB;
 
 /**
  * Class EmailRepository
  * @package App\Modules\Contato\Domain
  */
-class EmailRepository
+class EmailRepository extends AbstractRepository
 {
+    /**
+     * EmailRepository constructor.
+     */
+    public function __construct()
+    {
+        parent::__construct(new EmailEntity());
+    }
+
     /**
      * @return \Illuminate\Database\Query\Builder
      */

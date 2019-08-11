@@ -2,8 +2,10 @@
 
 namespace App\Modules\Contato\Http\Services;
 
+use App\Core\Exceptions\BusinessException;
 use App\Modules\Contato\Domain\EmailEntity;
 use App\Modules\Contato\Domain\EmailRepository;
+use App\Modules\Contato\Domain\TipoEmailEntity;
 use App\Modules\Contato\Validate\EmailValidate;
 use DateTime;
 use Exception;
@@ -42,7 +44,7 @@ class EmailService
      */
     public function listar()
     {
-        return $this->emailRepository->listar();
+        return $this->emailRepository->all();
     }
 
     /**
@@ -52,10 +54,51 @@ class EmailService
      */
     public function cadastrar(array $arrParams = array())
     {
-//        $this->emailValidate->validar($params);
+        $this->emailValidate->validar($arrParams);
         $objEmail = new EmailEntity();
         $this->popular($objEmail, $arrParams);
         $objEmail->save();
+        return $objEmail;
+    }
+
+    /**
+     * @param $id
+     * @param array $arrParams
+     * @return mixed
+     * @throws Exception
+     */
+    public function alterar($id, array $arrParams = array())
+    {
+        $this->emailValidate->validar($arrParams);
+        $objEmail = $this->recuperar($id);
+        $this->popular($objEmail, $arrParams);
+        $objEmail->save();
+        return $objEmail;
+    }
+
+    /**
+     * @param $id
+     * @return mixed
+     * @throws Exception
+     */
+    public function excluir($id)
+    {
+        $objEmail = $this->recuperar($id);
+        $this->emailRepository->delete($id);
+        return $objEmail;
+    }
+
+    /**
+     * @param $id
+     * @return EmailEntity
+     */
+    public function recuperar($id): EmailEntity
+    {
+        $this->emailValidate->validarUuid($id);
+        $objEmail = $this->emailRepository->find($id);
+        if (!$objEmail) {
+            throw new BusinessException(BusinessException::INVALID_ID, 'Email', 404);
+        }
         return $objEmail;
     }
 
@@ -66,15 +109,9 @@ class EmailService
      */
     private function popular(EmailEntity $objEmail, array $arrParams)
     {
-        $objEmail->id_tipo_email      = (int) $arrParams['id_tipo_email'];
-        $objEmail->id_unidade_federativa = (int) $arrParams['id_unidade_federativa'];
-        $objEmail->co_cep                = $arrParams['co_cep'] ?? null;;
-        $objEmail->ds_logradouro         = $arrParams['ds_logradouro'];
-        $objEmail->co_numero             = $arrParams['co_numero'];
-        $objEmail->no_cidade             = $arrParams['no_cidade'];
-        $objEmail->no_bairro             = $arrParams['no_bairro'];
-        $objEmail->ds_referencia         = $arrParams['ds_referencia'] ?? null;
-        $objEmail->dt_alteracao          = new DateTime;
-        $objEmail->id_usuario            = Auth::user()->getAuthIdentifier();
+        $objEmail->id_tipo_email        = (int) $arrParams['id_tipo_email'] ?? TipoEmailEntity::ID_TIPO_EMAIL_PRINCIPAL;
+        $objEmail->ds_email             = $arrParams['ds_email'];
+        $objEmail->dt_alteracao         = new DateTime;
+        $objEmail->id_usuario           = Auth::user()->getAuthIdentifier();
     }
 }

@@ -55,7 +55,6 @@ class EmailController extends Controller
         return new EmailResource($this->emailService->alterar($id, $request->all()));
     }
 
-
     /**
      * Remove the specified resource from storage.
      *

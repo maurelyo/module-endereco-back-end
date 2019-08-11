@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class TipoEmailEntity extends Model
 {
+    const ID_TIPO_EMAIL_PRINCIPAL = 1;
+
     /**
      * @var string
      */

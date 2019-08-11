@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class DdiEntity extends Model
 {
+    const ID_DDI_BRASIL = 48;
+
     /**
      * @var string
      */

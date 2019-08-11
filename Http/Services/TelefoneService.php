@@ -2,39 +2,42 @@
 
 namespace App\Modules\Contato\Http\Services;
 
-use App\Modules\Contato\Domain\ContatoEntity;
-use App\Modules\Contato\Domain\ContatoRepository;
-use App\Modules\Contato\Validate\ContatoValidate;
+use App\Core\Exceptions\BusinessException;
+use App\Modules\Contato\Domain\DdiEntity;
+use App\Modules\Contato\Domain\TelefoneEntity;
+use App\Modules\Contato\Domain\TelefoneRepository;
+use App\Modules\Contato\Domain\TipoTelefoneEntity;
+use App\Modules\Contato\Validate\TelefoneValidate;
 use DateTime;
 use Exception;
 use Illuminate\Support\Facades\Auth;
 
 /**
- * Class ContatoService
+ * Class TelefoneService
  * @package App\Modules\Contato\Http\Services
  */
 class TelefoneService
 {
     /**
-     * @var ContatoRepository
+     * @var TelefoneRepository
      */
-    private $contatoRepository;
+    private $telefoneRepository;
     /**
-     * @var ContatoValidate
+     * @var TelefoneValidate
      */
-    private $contatoValidate;
+    private $telefoneValidate;
 
     /**
-     * ContatoService constructor.
-     * @param ContatoRepository $contatoRepository
-     * @param ContatoValidate $contatoValidate
+     * TelefoneService constructor.
+     * @param TelefoneRepository $telefoneRepository
+     * @param TelefoneValidate $telefoneValidate
      */
     public function __construct(
-        ContatoRepository $contatoRepository,
-        ContatoValidate $contatoValidate
+        TelefoneRepository $telefoneRepository,
+        TelefoneValidate $telefoneValidate
     ) {
-        $this->contatoRepository = $contatoRepository;
-        $this->contatoValidate = $contatoValidate;
+        $this->telefoneRepository = $telefoneRepository;
+        $this->telefoneValidate = $telefoneValidate;
     }
 
     /**
@@ -42,39 +45,75 @@ class TelefoneService
      */
     public function listar()
     {
-        return $this->contatoRepository->listar();
+        return $this->telefoneRepository->all();
     }
 
     /**
      * @param array $arrParams
-     * @return ContatoEntity
+     * @return TelefoneEntity
      * @throws Exception
      */
     public function cadastrar(array $arrParams = array())
     {
-//        $this->contatoValidate->validar($params);
-        $objContato = new ContatoEntity();
-        $this->popular($objContato, $arrParams);
-        $objContato->save();
-        return $objContato;
+        $this->telefoneValidate->validar($arrParams);
+        $objTelefone = new TelefoneEntity();
+        $this->popular($objTelefone, $arrParams);
+        $objTelefone->save();
+        return $objTelefone;
     }
 
     /**
-     * @param ContatoEntity $objContato
+     * @param $id
+     * @param array $arrParams
+     * @return mixed
+     * @throws Exception
+     */
+    public function alterar($id, array $arrParams = array())
+    {
+        $this->telefoneValidate->validar($arrParams);
+        $objTelefone = $this->recuperar($id);
+        $this->popular($objTelefone, $arrParams);
+        $objTelefone->save();
+        return $objTelefone;
+    }
+
+    /**
+     * @param $id
+     * @return mixed
+     * @throws Exception
+     */
+    public function excluir($id)
+    {
+        $objTelefone = $this->recuperar($id);
+        $this->telefoneRepository->delete($id);
+        return $objTelefone;
+    }
+
+    /**
+     * @param $id
+     * @return TelefoneEntity
+     */
+    public function recuperar($id): TelefoneEntity
+    {
+        $this->telefoneValidate->validarUuid($id);
+        $objTelefone = $this->telefoneRepository->find($id);
+        if (!$objTelefone) {
+            throw new BusinessException(BusinessException::INVALID_ID, 'Telefone', 404);
+        }
+        return $objTelefone;
+    }
+
+    /**
+     * @param TelefoneEntity $objTelefone
      * @param array $arrParams
      * @throws Exception
      */
-    private function popular(ContatoEntity $objContato, array $arrParams)
+    private function popular(TelefoneEntity $objTelefone, array $arrParams)
     {
-        $objContato->id_tipo_contato      = (int) $arrParams['id_tipo_contato'];
-        $objContato->id_unidade_federativa = (int) $arrParams['id_unidade_federativa'];
-        $objContato->co_cep                = $arrParams['co_cep'] ?? null;;
-        $objContato->ds_logradouro         = $arrParams['ds_logradouro'];
-        $objContato->co_numero             = $arrParams['co_numero'];
-        $objContato->no_cidade             = $arrParams['no_cidade'];
-        $objContato->no_bairro             = $arrParams['no_bairro'];
-        $objContato->ds_referencia         = $arrParams['ds_referencia'] ?? null;
-        $objContato->dt_alteracao          = new DateTime;
-        $objContato->id_usuario            = Auth::user()->getAuthIdentifier();
+        $objTelefone->id_tipo_telefone  = (int) $arrParams['id_tipo_telefone'] ?? TipoTelefoneEntity::ID_TIPO_TELEFONE_OUTROS;
+        $objTelefone->id_ddi            = (int) $arrParams['id_ddi'] ?? DdiEntity::ID_DDI_BRASIL;
+        $objTelefone->nu_telefone       = $arrParams['nu_telefone'];
+        $objTelefone->dt_alteracao      = new DateTime;
+        $objTelefone->id_usuario        = Auth::user()->getAuthIdentifier();
     }
 }

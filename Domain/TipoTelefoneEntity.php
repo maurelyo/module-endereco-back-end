@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class TipoTelefoneEntity extends Model
 {
+    const ID_TIPO_TELEFONE_OUTROS = 5;
+
     /**
      * @var string
      */

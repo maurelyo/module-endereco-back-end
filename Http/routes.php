@@ -18,8 +18,8 @@ Route::group(['middleware' => ['api']], function () {
         Route::put('/email/{email}',          'EmailController@update');
         Route::delete('/email/{email}',       'EmailController@destroy');
 
-        Route::get('/telefone/ddi',             'DdiController@index');
-        Route::get('/telefone/tipo-telefone',   'TipoTelefoneController@index');
-        Route::get('/email/tipo-email',         'TipoEmailController@index');
+        Route::get('/ddi',             'DdiController@index');
+        Route::get('/tipo-telefone',   'TipoTelefoneController@index');
+        Route::get('/tipo-email',         'TipoEmailController@index');
     });
 });

@@ -22,9 +22,6 @@ class TelefoneController extends Controller
      */
     public function __construct(TelefoneService $telefoneService)
     {
-        var_dump(123);
-
-        die;
         $this->telefoneService = $telefoneService;
     }
 
@@ -57,7 +54,6 @@ class TelefoneController extends Controller
     {
         return new TelefoneResource($this->telefoneService->alterar($id, $request->all()));
     }
-
 
     /**
      * Remove the specified resource from storage.
