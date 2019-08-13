@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['api']], function () {
     // private routes
-    Route::middleware('auth:api')->group(function () {
+    Route::middleware('auth')->group(function () {
         Route::get('/telefone',                     'TelefoneController@index');
         Route::get('/telefone/{telefone}',          'TelefoneController@show');
         Route::post('/telefone',                    'TelefoneController@store');
