@@ -31,7 +31,7 @@ class EmailController extends Controller
      */
     public function index()
     {
-        return new EmailResourceCollection($this->emailService->listar()->paginate());
+        return new EmailResourceCollection($this->emailService->listar()->get());
     }
 
     /**

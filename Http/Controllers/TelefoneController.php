@@ -31,7 +31,7 @@ class TelefoneController extends Controller
      */
     public function index()
     {
-        return new TelefoneResourceCollection($this->telefoneService->listar()->paginate());
+        return new TelefoneResourceCollection($this->telefoneService->listar()->get());
     }
 
     /**
