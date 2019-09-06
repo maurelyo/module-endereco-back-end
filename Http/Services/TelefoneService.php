@@ -110,8 +110,14 @@ class TelefoneService
      */
     private function popular(TelefoneEntity $objTelefone, array $arrParams)
     {
-        $objTelefone->id_tipo_telefone  = (int) $arrParams['id_tipo_telefone'] ?? TipoTelefoneEntity::ID_TIPO_TELEFONE_OUTROS;
-        $objTelefone->id_ddi            = (int) $arrParams['id_ddi'] ?? DdiEntity::ID_DDI_BRASIL;
+        if (!isset($arrParams['id_tipo_telefone']) || empty($arrParams['id_tipo_telefone'])) {
+            $arrParams['id_tipo_telefone'] = TipoTelefoneEntity::ID_TIPO_TELEFONE_OUTROS;
+        }
+        if (!isset($arrParams['id_ddi']) || empty($arrParams['id_ddi'])) {
+            $arrParams['id_ddi'] = DdiEntity::ID_DDI_BRASIL;
+        }
+        $objTelefone->id_tipo_telefone = (int)$arrParams['id_tipo_telefone'];
+        $objTelefone->id_ddi = (int)$arrParams['id_ddi'];
         $objTelefone->nu_telefone       = $arrParams['nu_telefone'];
         $objTelefone->dt_alteracao      = new DateTime;
         $objTelefone->id_usuario        = Auth::user()->getAuthIdentifier();

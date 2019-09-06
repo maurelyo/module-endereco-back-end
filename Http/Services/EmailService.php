@@ -109,7 +109,10 @@ class EmailService
      */
     private function popular(EmailEntity $objEmail, array $arrParams)
     {
-        $objEmail->id_tipo_email        = (int) $arrParams['id_tipo_email'] ?? TipoEmailEntity::ID_TIPO_EMAIL_PRINCIPAL;
+        if (!isset($arrParams['id_tipo_email']) || empty($arrParams['id_tipo_email'])) {
+            $arrParams['id_tipo_email'] = TipoEmailEntity::ID_TIPO_EMAIL_PRINCIPAL;
+        }
+        $objEmail->id_tipo_email = (int)$arrParams['id_tipo_email'];
         $objEmail->ds_email             = $arrParams['ds_email'];
         $objEmail->dt_alteracao         = new DateTime;
         $objEmail->id_usuario           = Auth::user()->getAuthIdentifier();
